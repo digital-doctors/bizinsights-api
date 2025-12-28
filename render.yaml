@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: bizinsights-api
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: PORT
+        generateValue: true
+      - key: SECRET_KEY
+        sync: false
+      - key: COHERE_API_KEY
+        sync: false
